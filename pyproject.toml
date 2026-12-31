@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cybr-cilia"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Dark-field micro-cilia microfluidic conveyor showcase powered by cybr-grass"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "cybr-grass @ git+https://github.com/cybrdelic/cybr-grass.git",
+    "numpy>=1.26",
+    "opencv-python>=4.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cybr-cilia = "cybr_cilia.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cybr_cilia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
